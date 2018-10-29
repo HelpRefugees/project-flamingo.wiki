@@ -31,6 +31,14 @@ Below is a guide to some of the scripts you may find yourself using.
 - `yarn cypress:dev`: opens the Cypress UI and targets the development mode app,
   allowing you to see exactly what's happening in the end-to-end tests.
 
+- `yarn mm migrate`: apply the migrations specified in `server/migrations` to
+  the local database (or the database specified with the `DATABASE_URL`
+  environment variable).
+
+- `yarn mm create [name]`: create a new migration file; see
+  [`mongodb-migrations`](https://github.com/emirotin/mongodb-migrations) for
+  details.
+
 ### Testing
 
 - `yarn lint`: checks all JavaScript code against the project style rules using
