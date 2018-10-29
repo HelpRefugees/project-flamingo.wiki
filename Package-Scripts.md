@@ -23,7 +23,7 @@ Below is a guide to some of the scripts you may find yourself using.
 
 - `yarn test:scripts:watch`: as above but for the `scripts` directory.
 
-- `yarn test:server:watch`: as above but for the `scripts` directory.
+- `yarn test:server:watch`: as above but for the `server` directory.
 
 - `yarn e2e:dev`: runs the end-to-end tests (see below) against the development
   mode of the application.
