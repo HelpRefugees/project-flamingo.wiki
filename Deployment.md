@@ -22,5 +22,6 @@ space:
   generate the new reporting period's reports (we're using
   [Scheduler for PCF](https://console.run.pivotal.io/marketplace/services/0b24bc9b-c267-4607-9d80-6f4c9f32ccdf)
   to run the [task](https://docs.cloudfoundry.org/devguide/using-tasks.html)
-  `yarn generate-reports` at 5am on the 1st of every month with the cron pattern
-  `0 0 5 ? * *`).
+  `yarn generate-reports` at 5am on the 1st of every month with the
+  [cron pattern](https://docs.pivotal.io/pcf-scheduler/1-2/using-jobs.html#schedule-job)
+  `0 5 1 * ?`).
