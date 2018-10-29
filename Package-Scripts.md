@@ -81,6 +81,10 @@ Below is a guide to some of the scripts you may find yourself using.
   will only generate one report per implementing partner per month, even if you
   run it more than once).
 
+- `yarn hash-password [password]`: uses
+  [`bcrypt`](https://www.npmjs.com/package/bcrypt) to create a hashed version of
+  the supplied password to store in the database.
+
 \* _If you're making non-code changes, e.g. updating the documentation, you can
 include `[ci skip]` in the commit message to skip the Travis build and use the
 `--no-verify` flag to `git push` to skip the Husky hook._
