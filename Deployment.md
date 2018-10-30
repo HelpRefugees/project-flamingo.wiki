@@ -11,13 +11,6 @@ space:
   [mLab](https://console.run.pivotal.io/marketplace/services/c72eba27-c3f6-4ccb-b2fb-0a74e8ce0a25)
   on [Pivotal Web Services](https://run.pivotal.io/)).
 
-- **Important**: for reasons we haven't yet got to the bottom of, even though
-  Cloud Foundry sets
-  [the `DATABASE_URL` environment variable](https://docs.cloudfoundry.org/devguide/deploy-apps/environment-variable.html#DATABASE-URL)
-  based on the bound service, the migrations fail unless you manually set that
-  environment variable, copying the value from `VCAP_SERVICES`. You will have to
-  do this the first time you deploy and any time the service is re-bound.
-
 - Organise for the `generate-reports` script to be run at least monthly, to
   generate the new reporting period's reports (we're using
   [Scheduler for PCF](https://console.run.pivotal.io/marketplace/services/0b24bc9b-c267-4607-9d80-6f4c9f32ccdf)
