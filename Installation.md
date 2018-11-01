@@ -9,6 +9,9 @@ Using this project requires the following:
   for any updates)
 - [MongoDB](https://www.mongodb.com/)
 
+If you want to run the Docker E2E tests, you'll also need
+[Docker](https://www.docker.com/).
+
 Once you have the required dependencies you can run `yarn install:all` in the
 root project directory to install the required packages for both client and
 server, then `yarn ship` to execute all of the test suites and ensure everything
@@ -38,6 +41,10 @@ brew install yarn --without-node
 brew install mongodb
 brew services start mongodb
 ```
+
+You can install [Docker for Mac](from
+https://docs.docker.com/docker-for-mac/install/) if you want to run the
+`yarn e2e:docker` command.
 
 ## Windows
 
