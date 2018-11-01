@@ -26,3 +26,7 @@ space:
   ```bash
   python -c "import random; print format(random.randrange(16**30), '030x')"
   ```
+
+### Production Release
+
+The easiest way to cut a release is to use [`yarn version`](https://yarnpkg.com/lang/en/docs/cli/version/), which will update the version in the `package.json` and create and tag an appropriate commit.
