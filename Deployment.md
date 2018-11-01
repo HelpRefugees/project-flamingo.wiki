@@ -9,7 +9,7 @@ space:
 - Create a MongoDB service in the space your app will be deployed and name it
   `flamongo-db` (we're using
   [mLab](https://console.run.pivotal.io/marketplace/services/c72eba27-c3f6-4ccb-b2fb-0a74e8ce0a25)
-  on [Pivotal Web Services](https://run.pivotal.io/)).
+  on [Pivotal Web Services](https://run.pivotal.io/)). Alter
 
 - Organise for the `generate-reports` script to be run at least monthly, to
   generate the new reporting period's reports (we're using
@@ -18,3 +18,11 @@ space:
   `yarn generate-reports` at 5am on the 1st of every month with the
   [cron pattern](https://docs.pivotal.io/pcf-scheduler/1-2/using-jobs.html#schedule-job)
   `0 5 1 * ?`).
+
+- Set the `SESSION_SECRET` environment variable, which is used as the
+  [`secret`](https://www.npmjs.com/package/express-session#secret) parameter for
+  `express-session`. You should make this a random string, e.g. using:
+
+  ```bash
+  python -c "import random; print format(random.randrange(16**30), '030x')"
+  ```
