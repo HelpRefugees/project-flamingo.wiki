@@ -42,9 +42,9 @@ brew install mongodb
 brew services start mongodb
 ```
 
-You can install [Docker for Mac](from
-https://docs.docker.com/docker-for-mac/install/) if you want to run the
-`yarn e2e:docker` command.
+You can install
+[Docker for Mac](https://docs.docker.com/docker-for-mac/install/) if you want to
+run the `yarn e2e:docker` command.
 
 ## Windows
 
