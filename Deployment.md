@@ -19,6 +19,14 @@ space:
   [cron pattern](https://docs.pivotal.io/pcf-scheduler/1-2/using-jobs.html#schedule-job)
   `0 5 1 * ?`).
 
+- Organise for the `send-due-emails` script to be run on the third of each
+  month, to remind implementing partners to submit their reports (we're using
+  [Scheduler for PCF](https://console.run.pivotal.io/marketplace/services/0b24bc9b-c267-4607-9d80-6f4c9f32ccdf)
+  to run the [task](https://docs.cloudfoundry.org/devguide/using-tasks.html)
+  `yarn generate-reports` at 5am on the 3rd of every month with the
+  [cron pattern](https://docs.pivotal.io/pcf-scheduler/1-2/using-jobs.html#schedule-job)
+  `0 5 3 * ?`).
+
 - Set the `SESSION_SECRET` environment variable, which is used as the
   [`secret`](https://www.npmjs.com/package/express-session#secret) parameter for
   `express-session`. You should make this a random string, e.g. using:
@@ -29,4 +37,7 @@ space:
 
 ### Production Release
 
-The easiest way to cut a release is to use [`yarn version`](https://yarnpkg.com/lang/en/docs/cli/version/), which will update the version in the `package.json` and create and tag an appropriate commit.
+The easiest way to cut a release is to use
+[`yarn version`](https://yarnpkg.com/lang/en/docs/cli/version/), which will
+update the version in the `package.json` and create and tag an appropriate
+commit.
