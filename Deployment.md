@@ -41,3 +41,22 @@ The easiest way to cut a release is to use
 [`yarn version`](https://yarnpkg.com/lang/en/docs/cli/version/), which will
 update the version in the `package.json` and create and tag an appropriate
 commit.
+
+### Administration Panel
+
+While we don't have much in the way of administrative features in the app
+itself, you can install an admin panel in Cloud Foundry to make updating the
+database more straightforward. We've created
+[a fork of `mongo-express`](https://github.com/HelpRefugees/mongo-express) with
+an updated manifest file and added a deploy script that you can use as follows:
+
+```bash
+./deploy.sh <admin-username> <admin-password>
+```
+
+You need to install the [CF CLI](https://github.com/cloudfoundry/cli) for this
+script to work, and to log in to the appropriate Cloud Foundry foundation and
+target the correct org and space for your app.
+
+The deploy script will pick a random route for the admin panel, to avoid
+conflicts with other, similarly-named apps.
