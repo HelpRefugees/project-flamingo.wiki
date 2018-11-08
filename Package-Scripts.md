@@ -16,7 +16,7 @@ Below is a guide to some of the scripts you may find yourself using.
   the client at http://localhost:4200 and any requests will be proxied to the
   server (running on port 3000). Note that the browser will reload automatically
   if the client code changes, but you have to refresh the page manually to see
-  changes in the server code.
+  changes in the server code. This also runs the Zapier spy.
 
 - `yarn test:client:watch`: watches the code in the `client` directory and
   re-runs the appropriate unit and integration tests whenever anything changes.
@@ -57,7 +57,7 @@ Below is a guide to some of the scripts you may find yourself using.
 
 - `yarn e2e:ci`: simultaneously starts the app in production mode (on port 3100
   to avoid any conflicts) and runs the end-to-end tests against it, after
-  waiting for the app to start.
+  waiting for the app to start. This also runs the Zapier spy.
 
 - `yarn ship`: runs linting, flow checking, unit and integration testing and the
   end-to-end CI test. This is executed by
@@ -70,9 +70,15 @@ Below is a guide to some of the scripts you may find yourself using.
   copying the resulting files over to the Express app's `static/` directory,
   then starting the Express app. You can then visit the application at
   http://localhost:3000 (or whatever port you specify with the `PORT`
-  environment variable).
+  environment variable). **Note** that this will not start the Zapier spy, so
+  you need to provide an `EMAIL_WEBHOOK` if you want to test the password reset.
 
 ### Other
+
+- `yarn zapier`: runs the Zapier spy (see `e2e/fixtures/zapierSpy.js`), which
+  accepts any POST request to `/` and stores the request bodies for later
+  recovery via the `/_calls` endpoint. This is used by the `dev` and `e2e:ci`
+  scripts to allow testing of the password reset flow.
 
 - `yarn generate-reports`: each implementing partner gets a new report to fill
   in every month, created by this script. In production we're using
@@ -84,6 +90,9 @@ Below is a guide to some of the scripts you may find yourself using.
 - `yarn hash-password [password]`: uses
   [`bcrypt`](https://www.npmjs.com/package/bcrypt) to create a hashed version of
   the supplied password to store in the database.
+
+- `yarn send-due-emails`: sends emails to anyone whose report is due in the next
+  week, via the specified `EMAIL_WEBHOOK`.
 
 \* _If you're making non-code changes, e.g. updating the documentation, you can
 include `[ci skip]` in the commit message to skip the Travis build and use the
