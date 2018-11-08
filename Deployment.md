@@ -19,16 +19,9 @@ space:
   python -c "import random; print format(random.randrange(16**30), '030x')"
   ```
 
-- Set the `EMAIL_WEBHOOK` environment variable, which is used by
-  `scripts/email-sender.js` to dispatch emails for e.g. due report reminders and
-  password resets. This webhook should expect a POST request with a JSON payload
-  containing: `recipients`, an array of recipient email addresses; `task`, the
-  specific task the email relates to (e.g. `"reset-password"` for the password
-  reset email); and other task-specific arbitrary keys (e.g. the password reset
-  will also include a `"resetToken"`). We're using [Zapier](https://zapier.com)
-  to manage this; you can see the email templates used in production in
-  `scripts/templates` (in the acceptance environment we just send the raw
-  payload to a Slack channel for testing).
+- Set the `EMAIL_WEBHOOK` environment variable, which is used to dispatch
+  notifications (see
+  [Notifications](https://github.com/HelpRefugees/project-flamingo/wiki/Notifications)).
 
 - Organise for the `generate-reports` script to be run at least monthly, to
   generate the new reporting period's reports (we're using
